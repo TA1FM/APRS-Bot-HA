@@ -4,6 +4,13 @@ Home Assistant OS üzerinde çalışan çok kullanıcılı APRS–Telegram haber
 
 **Güncel sürüm:** 1.0.0-beta.2
 
+
+## Kullanım kılavuzu
+
+📖 **[Türkçe APRS ve Telegram Kullanım Kılavuzu](KULLANIM_KILAVUZU.md)**
+
+Telegram kaydı, amatör ve normal kullanıcılar, iki yönlü APRS mesajlaşması, örnek mesajlar, QSL kartı, yönetici komutları ve sorun giderme adımları.
+
 ## Özellikler
 
 - APRS-IS üzerinden çift yönlü Telegram mesajlaşması
