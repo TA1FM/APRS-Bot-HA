@@ -6,6 +6,19 @@ Bu kılavuz, Telegram ile APRS arasında mesaj göndermek ve almak, QSL kartı i
 
 > Örneklerde botun çağrı işareti **TA1FM-2** olarak kullanılmıştır. Kendi botunuzu kurduysanız örneklerdeki bot çağrısını kendi çağrınızla değiştirin. Diğer çağrı işaretleri ve kullanıcı adları anlatım amaçlıdır; yalnızca kendi yetkili istasyonlarınızla test edin.
 
+## 📡 APRS BOT ÇAĞRI İŞARETİ: **TA1FM-2**
+
+> [!IMPORTANT]
+> APRS üzerinden botumuza mesaj göndermek, Telegram kullanıcılarına ulaşmak veya QSL kartı istemek için **alıcı (To/Destination) alanına `TA1FM-2` yazın.** `-2` SSID'sini unutmayın.
+
+| İşlem | APRS alıcısı | Örnek mesaj |
+|---|---|---|
+| Telegram kullanıcısına mesaj | **TA1FM-2** | `@TA1FM-7 Merhaba` |
+| Normal Telegram kullanıcısına mesaj | **TA1FM-2** | `@ALI Merhaba` |
+| QSL kartı isteği (anahtar kelime 73 ise) | **TA1FM-2** | `73` |
+
+Telegram adresi: **[@ta1fm_aprs_bot](https://t.me/ta1fm_aprs_bot)**
+
 ## İçindekiler
 
 - [Sistem nasıl çalışır?](#1-sistem-nasıl-çalışır)
