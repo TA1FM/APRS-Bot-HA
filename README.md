@@ -71,6 +71,6 @@ APRS haberleşmesi açık bir sistemdir. Bot üzerinden geçen haberleşme, köt
 
 BETA2 geliştirme sürümüdür. Sürüm notları ve ayrıntılı kurulum bilgileri uygulama klasöründe yer alır.
 
-Geliştirici: **TA1FM**   Sorularınız için Bana **[Telegram dan](http://t.me/ta1fm ulaşabilirsiniz.)** 
+Geliştirici: **TA1FM**   **Sorularınız için Bana [Telegram dan](http://t.me/ta1fm)**
 
 73!
