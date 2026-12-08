@@ -5,6 +5,14 @@ Home Assistant OS üzerinde çalışan çok kullanıcılı APRS–Telegram haber
 **Güncel sürüm:** 1.0.0-beta.2
 
 
+## Telegram botuna kayıt ve erişim
+
+📲 **[TA1FM APRS Bot – @ta1fm_aprs_bot](https://t.me/ta1fm_aprs_bot)**
+
+Mevcut TA1FM hizmetini kullanmak için bağlantıyı açın, Telegram'da **Başlat (Start)** düğmesine basın veya `/start` yazın. Amatör telsizciler `1`, normal kullanıcılar `2` seçeneğiyle kayıt olabilir. Kayıt ve haberleşme, yöneticinin belirlediği izinlere tabidir. Yalnızca mesajlaşma hizmetini kullanmak isteyenlerin Home Assistant kurmasına gerek yoktur.
+
+Kendi Home Assistant botunuzu kuruyorsanız kendi Telegram botunuzu ve tokenınızı kullanın.
+
 ## Kullanım kılavuzu
 
 📖 **[Türkçe APRS ve Telegram Kullanım Kılavuzu](KULLANIM_KILAVUZU.md)**
