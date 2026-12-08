@@ -1,0 +1,91 @@
+TA1FM APRS BOT — HOME ASSISTANT EDITION 1.0 BETA2
+================================================
+BETA1 güncellemesi / Raspberry Pi 4, HAOS
+
+1. MEVCUT YEREL SÜRÜMÜ GÜNCELLEME (ÖNERİLEN İLK TEST)
+- Windows botunu kapalı tutun. HA panelinde Genel durum > Botu durdur;
+  tamamen kapandığını doğrulayın. Yedek & Aktar > Tam veri yedeğini indir.
+  ZIP içinde token, parola ve kullanıcı kayıtları bulunabilir: güvenli
+  saklayın, GitHub'a ya da HTTP sunucusuna koymayın. Ayrıca HA'nın
+  uygulama yedeğini alın. BETA1 kurulum ZIP'ini saklayın.
+- PC'de C:\TA1FM_HA_KURULUM dizinine yalnızca bu yeni kod ZIP'ini koyun.
+  Windows CMD:
+    cd /d C:\TA1FM_HA_KURULUM
+    python -m http.server 8000 --bind PC_IP_ADRESI
+  IP değiştiyse ipconfig ile doğru adresi bulun. Yalnızca özel ağ izni.
+- HA Advanced SSH & Web Terminal:
+    wget -O /tmp/TA1FM_APRS_BETA2.zip http://PC_IP_ADRESI:8000/TA1FM_APRS_Bot_HA_Edition_BETA2.zip
+    unzip -l /tmp/TA1FM_APRS_BETA2.zip
+    unzip -o /tmp/TA1FM_APRS_BETA2.zip 'ta1fm_aprs/*' -d /addons
+    cat /addons/ta1fm_aprs/config.yaml
+  Sürüm 1.0.0-beta.2 görünmeli. /addons, mevcut cihazdaki yerel uygulama
+  paylaşımıdır. Başka cihazda /local_apps varsa o dizini kullanın.
+  Windows HTTP sunucusunu Ctrl+C ile kapatın.
+- HA Ayarlar > Uygulamalar > Uygulama yükle > üç nokta > Güncellemeleri
+  denetle. Mevcut TA1FM APRS Bot ekranına dönüp Güncelle'yi seçin.
+  Eski uygulamayı kaldırmayın. Aynı slug: ta1fm_aprs, aynı /data.
+  Otomatik güncelleme kapalı kalsın. Varsa güncelleme öncesi yedek seçin.
+- Paneli açın, başlık BETA2 olmalı (gerekirse tarayıcıyı yenileyin).
+  Ayarlar ve kullanıcıları kontrol edin. Botu başlatın. Durdururken kalıcı
+  başlatma işareti kaldırıldığı için bu adım gereklidir. Sonraki normal
+  uygulama yeniden başlatmalarında bot otomatik başlayacaktır.
+- Güncelleme görünmüyorsa mağaza yenileme/HA Supervisor logunu kontrol edin.
+  Uygulamayı SİLMEYİN, yeni kopya başlatmayın, mevcut veriyi yeniden yüklemeyin.
+
+2. YENİ ÖZELLİKLER
+Telegram: 10 sn uzun sorgu, 20 sn HTTP zaman aşımı, artan bekleme
+5/10/20/40/60 sn. Telegram 429 retry_after daha uzunsa ona uyulur.
+Tekrarlanan sorgu hataları bastırılır; toparlanma bildirimi yöneticiye
+sistem bildirimleri açıksa gönderilir. 429 beklerken yeni Telegram gönderimi
+başarısız sayılır; otomatik tekrar/kuyruk garantisi yoktur. APRS motoru
+bağımsız kalır. Mesaj teslimi garantisi yoktur.
+
+Haberleşme Geçmişi: tüm bot kullanıcıları; yeni sürümden sonraki mesajlar.
+Gönderen, alıcı, mesaj, yön, zaman ve gönderim durumu. Sadece Ingress
+HA yönetici paneli; Telegram /logs ve /errors içerikleri gizlemeye devam
+eder. Yön/arama filtreleri, 200 kayıt sayfası, CSV dışa aktarımı,
+temizleme ve 7/30/90 gün (varsayılan 30) saklama. En fazla 50.000 satır.
+Kayıtlar /data/communications.sqlite3 içinde kalıcıdır. Eski geçmiş
+sonradan oluşturulamaz. Tam veri yedeği communications.json içerir;
+aynı isimli geçmişin geri yüklenmesi mevcut geçmişi değiştirir.
+Geçmişi temizlemek canlı logları, daha önce indirilmiş yedekleri veya APRS
+üzerinde yayınlanan paketleri silmez. Yönetici gerekli ise Loglar > Temizle.
+Kayıt sırasında denetim bildirimi gösterilir, mevcut kullanıcılar /start
+ve /help ile de görür. Kullanıcıları kayıt konusunda bilgilendirin.
+
+Beacon & Konum: ayrı otomatik konum/comment ve status anahtarları.
+Varsayılan ikisi kapalı, konum 30 dk, status 60 dk. Ondalık enlem/boylam
+(örnek 40.5 / 27.25; bunlar temsili, gerçek istasyon koordinatı değildir).
+Sembol iki karakter: tablo/kod (/- örneği). Comment 43, status 62 ASCII
+karakter; Türkçe harfler gönderimde ASCII'ye çevrilir. 5–1440 dk periyot.
+İlk bağlantıda gönder seçeneği bot oturumu başına ilk gönderimi belirler;
+kısa bağlantı kesintilerinde yeniden bağlantı spam'i yapmaz. Otomatik
+kapalı olsa da manuel düğmeler ve yönetici /beacon, /sendstatus kullanılabilir.
+Koordinatlar APRS haritasında herkese açık olur. GPS gerekli değildir.
+
+3. GITHUB'A BİR DEFA GEÇİŞ (BETA2 YEREL CANLI TESTİNDEN SONRA)
+- Paket GitHub repo yapısına hazırdır. Ayrı depo önerilen adı:
+  APRS-Bot-HA (https://github.com/TA1FM/APRS-Bot-HA).
+- Depo oluşturulmuştur. Home Assistant doğrudan bu depoya erişebilir.
+  Kaynak ağacının tamamı yüklenmeden uygulamayı kurmayın.
+  Asla /data, config.json, kullanıcı kayıtları, offset, QSL verisi, token
+  veya FTP şifresi yüklemeyin.
+- HA uygulama mağazası > üç nokta > Depolar (Repositories) > oluşturulan
+  gerçek GitHub adresini ekle. Depodan TA1FM APRS Bot'u kurun; bu kopya
+  yerel uygulamadan ayrı bir kimliğe ve veri dizinine sahip olabilir.
+- Yerel botu durdurup tam veri ZIP yedeği alın. Eski uygulamada önyükleme
+  ve watchdog'u kapatın, eski uygulamayı da durdurun; şimdilik kaldırmayın.
+  Yeni depo uygulamasının panelini açın (motor ilk kurulumda kapalıdır),
+  Yedek & Aktar'dan ZIP'i yükleyin. Ayarları ve kullanıcıları doğrulayın.
+  Yalnızca yeni motoru başlatın. Çift yönlü mesaj, QSL, geçmiş ve yeniden
+  başlatmayı kontrol edin. Yeni kopyada önyükleme ve gözetimi açın.
+- Bundan sonra GitHub'da config.yaml version yükseldiğinde HA'dan
+  Güncelle yapılabilir. Aynı repo/slug korunmalı. Otomatik güncelleme
+  kapalı kalsın; sürümleri önce test edin. Yerel ve depo botu aynı anda
+  çalışmasın. GitHub geçişi ve HA güncelleme mekanizması canlı test gerektirir.
+
+4. TESTLER
+28 yerel unittest başarılı (sahte Telegram/APRS; gerçek Pillow PNG;
+SQLite; yerel HTTP API/CSV ve CSRF; 429/backoff simülasyonu).
+Python, JavaScript ve YAML sözdizimi denetlendi. ARM64 Docker build,
+HA Ingress ve canlı RF/Telegram/FTP henüz bu sürüm için test edilmedi.
