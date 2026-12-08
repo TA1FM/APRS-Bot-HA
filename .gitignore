@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.zip
+*.sqlite3*
+*.db*
+config.json
+telegram_users.json
+events.json
+tg_offset.txt
+bot_enabled
+communications.json
+qsl_out/
+user_backups/
+*.env
+.env
+/data/
