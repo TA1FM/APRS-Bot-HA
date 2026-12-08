@@ -5,6 +5,19 @@ Home Assistant OS üzerinde çalışan çok kullanıcılı APRS–Telegram haber
 **Güncel sürüm:** 1.0.0-beta.2
 
 
+## 📡 APRS BOT ÇAĞRI İŞARETİ: **TA1FM-2**
+
+> [!IMPORTANT]
+> APRS üzerinden botumuza mesaj göndermek, Telegram kullanıcılarına ulaşmak veya QSL kartı istemek için **alıcı (To/Destination) alanına `TA1FM-2` yazın.** `-2` SSID'sini unutmayın.
+
+| İşlem | APRS alıcısı | Örnek mesaj |
+|---|---|---|
+| Telegram kullanıcısına mesaj | **TA1FM-2** | `@TA1FM-7 Merhaba` |
+| Normal Telegram kullanıcısına mesaj | **TA1FM-2** | `@ALI Merhaba` |
+| QSL kartı isteği (anahtar kelime 73 ise) | **TA1FM-2** | `73` |
+
+Telegram adresi: **[@ta1fm_aprs_bot](https://t.me/ta1fm_aprs_bot)**
+
 ## Telegram botuna kayıt ve erişim
 
 📲 **[TA1FM APRS Bot – @ta1fm_aprs_bot](https://t.me/ta1fm_aprs_bot)**
