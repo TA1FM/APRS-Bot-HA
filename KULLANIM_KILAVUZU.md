@@ -34,7 +34,13 @@ RF üzerinden mesaj alışverişi için bölgedeki iGate altyapısının gerekli
 
 ## 2. Telegram'a kayıt
 
-Yöneticinin verdiği Telegram bot bağlantısını açın. Grup yerine botun **özel sohbetini** kullanın.
+**TA1FM Telegram botu: [@ta1fm_aprs_bot](https://t.me/ta1fm_aprs_bot)**
+
+1. [https://t.me/ta1fm_aprs_bot](https://t.me/ta1fm_aprs_bot) bağlantısını açın.
+2. Telegram'da **Başlat (Start)** düğmesine basın veya `/start` yazın.
+3. Amatör telsizciyseniz `1`, normal kullanıcıysanız `2` seçeneğini girin ve aşağıdaki kayıt adımlarını izleyin.
+
+Mevcut TA1FM hizmetine kayıt olmak için Home Assistant kurmanız gerekmez. Kayıtlar kapalıysa veya yönetici onayı gerekiyorsa botun bildirimini takip edin. Grup yerine botun **özel sohbetini** kullanın. Kendi kurduğunuz bot için kendi bot bağlantınızı kullanın.
 
 ### Amatör telsizci kaydı
 
